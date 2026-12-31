@@ -147,7 +147,7 @@ def shell(path, title, desc, body, og, schema, extra=""):
 
 def home():
     tiles = "".join(f'<li><a href="{h}">{img(i, alt, 622, 254)}<div><h3>{escape(l)}</h3><p>{t}</p>{ARROW}</div></a></li>' for h, l, i, t, alt in SERVICES)
-    steps = "".join(f'<li data-s="{i}"><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(STEPS, 1))
+    steps = "".join(f'<li data-s="{i}"{" class=on" if i == 1 else ""}><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(STEPS, 1))
     body = f'''<section class="hero"><div class="wrap"><div class="hero__text">
 <h1>Photovoltaik-Montage <em>aus Bremen</em></h1>
 <p>Wir montieren PV-Anlagen und Stromspeicher auf Wohnhäusern und Gewerbedächern in Bremen, im Umland und in der Region Hannover.</p>

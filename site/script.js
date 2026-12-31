@@ -69,6 +69,10 @@
     if (a.classList.contains("skip")) { target.tabIndex = -1; target.focus({ preventScroll: true }); }
   });
 
+  // Strom fließt nur, solange das Haus zu sehen ist
+  const live = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("live", e.isIntersecting)));
+  $$(".house").forEach((h) => live.observe(h));
+
   // Ablauf: Der Schritt in der Mitte des Fensters bestimmt den Bauzustand des Hauses
   const house = $(".build .house");
   const steps = $$(".build li");
@@ -80,6 +84,7 @@
       const now = steps.filter((s) => s.getBoundingClientRect().top <= line).pop() || steps[0];
       if (house.dataset.step === now.dataset.s) return;
       house.dataset.step = now.dataset.s;
+      steps.forEach((s) => s.classList.toggle("on", s === now));
     };
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener("scroll", queue, { passive: true });

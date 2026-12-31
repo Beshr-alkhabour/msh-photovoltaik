@@ -89,25 +89,23 @@ a:hover > .arrow, a:hover .arrow { transform: translateX(5px); }
 /* Ablauf: das Haus baut sich beim Scrollen auf */
 .build { padding: var(--gap) 0 clamp(24px, 4vw, 60px); }
 .build__grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(32px, 5vw, 88px); }
-.build__pic { position: sticky; top: var(--top); align-self: start; padding: clamp(20px, 9svh, 90px) 0; will-change: transform; contain: layout paint; }
+.build__pic { position: sticky; top: var(--top); align-self: start; padding: clamp(20px, 9svh, 90px) 0; will-change: transform; }
 .build ol { padding-bottom: 12svh; }
-.build li { min-height: 62svh; display: flex; flex-direction: column; justify-content: center; }
+.build li { min-height: 62svh; display: flex; flex-direction: column; justify-content: center; color: #66737f; transition: color .3s; }
 .build li:last-child { min-height: 46svh; }
 .build li h3 { font-size: clamp(25px, 2.3vw, 34px); }
 .build li p { margin-top: 14px; max-width: 44ch; }
-/* Bewusst ohne weiche Übergänge: Überblendungen haben das Scrollen gebremst */
-.house { position: relative; }
-.house svg { width: 100%; height: auto; }
-.house svg:not(.base) { position: absolute; inset: 0; visibility: hidden; }
+.build li.on { color: var(--ink); }
+.house { width: 100%; }
 .house text { font: 600 19px var(--text); fill: var(--navy); }
-.s3 rect { fill: #10263f; stroke: #c3ced8; stroke-width: 2.5; }
-.s3 path { stroke: #35587c; stroke-width: 1.5; }
+.house g, .house .lit { transition: opacity .5s; }
+.mod rect { fill: #10263f; stroke: #c3ced8; stroke-width: 2.5; }
+.mod path { stroke: #35587c; stroke-width: 1.5; }
+.house .mod { transition: opacity .3s, transform .4s; transition-delay: calc(var(--i) * 28ms); }
 .cable { fill: none; stroke: var(--navy); stroke-width: 7; }
 .flow { fill: none; stroke: var(--orange); stroke-width: 3.5; stroke-dasharray: 8 9; }
-.house[data-step="1"] .s1, .house:not([data-step="1"]) .s2, .house:is([data-step="3"], [data-step="4"]) .s3, .house:is([data-step="2"], [data-step="3"]) .scaf, .house[data-step="4"] .s4 { visibility: visible; }
-.house[data-step="3"] .m1 { transition: visibility 0s .12s; }
-.house[data-step="3"] .m2 { transition: visibility 0s .24s; }
-.house[data-step="3"] .m3 { transition: visibility 0s .36s; }
+.house:not([data-step="1"]) .s1, .house:not([data-step="4"]) :is(.s4, .lit), .house[data-step="1"] :is(.s2, .scaf), .house[data-step="4"] .scaf { opacity: 0; }
+.house:is([data-step="1"], [data-step="2"]) .mod { opacity: 0; transform: translateY(-34px); transition-delay: 0s; }
 
 /* Referenzen */
 .refs { padding: var(--gap) 0; background: var(--mist); }
@@ -271,6 +269,7 @@ a:hover > .arrow, a:hover .arrow { transform: translateX(5px); }
   .build__grid { display: block; }
   .build h2 { margin-bottom: 8px; }
   .build__pic { z-index: 2; background: var(--white); padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+  .build__pic .house { max-height: 40svh; }
   .build ol { padding: 0; }
   .build li, .build li:last-child { min-height: 46svh; justify-content: flex-start; padding-top: 32px; }
   .house text { font-size: 25px; }
@@ -300,4 +299,8 @@ a:hover > .arrow, a:hover .arrow { transform: translateX(5px); }
   .foot__end p:last-child { margin-left: 0; }
 }
 @media (max-width: 400px) { .foot__main { grid-template-columns: 1fr; } .logo { font-size: 16px; gap: 8px; } .logo span { font-size: 20px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .house.live[data-step="4"] .flow { animation: flow .9s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -17; } }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
