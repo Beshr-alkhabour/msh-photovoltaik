@@ -104,5 +104,7 @@
     location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent("Montageanfrage: " + d.get("vorhaben") + ", " + d.get("ort"))}&body=${encodeURIComponent(body)}`;
     msg.textContent = "Ihre Anfrage steht jetzt fertig in Ihrem E-Mail-Programm. Bitte dort noch auf Senden drücken. Öffnet sich nichts, rufen Sie uns einfach an.";
   });
+  // Ohne Skript bleibt der Knopf gesperrt, damit keine Daten in der Adresszeile landen
+  $("[type=submit]", form).disabled = false;
   form.addEventListener("input", (e) => e.target.removeAttribute("aria-invalid"));
 })();

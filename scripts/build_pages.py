@@ -98,7 +98,7 @@ def contact(choice="Wohnhaus"):
 <div class="two"><label>Name<input id="f-name" name="name" autocomplete="name" required></label><label>PLZ oder Ort<input id="f-ort" name="ort" autocomplete="postal-code" required></label></div>
 <label>Telefonnummer<input id="f-tel" name="tel" type="tel" autocomplete="tel" required></label>
 <label>Was sollten wir wissen? <small>freiwillig</small><textarea id="f-text" name="text" rows="3"></textarea></label>
-<button class="btn" type="submit">Anfrage als E-Mail öffnen</button>
+<button class="btn" type="submit" disabled>Anfrage als E-Mail öffnen</button>
 <p class="msg" id="msg" role="status"></p></form>
 </div></section>'''
 

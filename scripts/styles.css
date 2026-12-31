@@ -28,6 +28,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px; border: 0; border-radius: 6px; background: var(--orange); color: var(--navy); font-weight: 700; text-decoration: none; cursor: pointer; transition: background .2s; }
 .btn:hover { background: #ffa53a; }
 .btn:active { background: #f07f00; }
+.btn:disabled { opacity: .5; cursor: default; }
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 36px; }
 .tel { font-weight: 700; padding: 12px 0; text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
 .arrow { flex: none; transition: transform .25s; }
