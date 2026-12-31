@@ -13,18 +13,20 @@ Dann http://localhost:5510 öffnen.
 
 ## Struktur
 
-- `site/index.html` – Seite
-- `site/styles.css` – Styles (Fonts self-hosted, keine Google-Server)
-- `site/script.js` – Navigation, Scroll-Animationen, Zähler, FAQ, Formular
-- `site/assets/` – Bilder (WebP), Hero-Video (Desktop + Mobil), Fonts, Favicon
-- `site/leistungen/*/`, `site/pv-montage-bremen/` – Unterseiten, **erzeugt** von `scripts/build_pages.py`
-  (Texte dort ändern, dann `python scripts/build_pages.py` ausführen; schreibt auch `sitemap.xml` und `robots.txt`)
+Alles in `site/` außer `script.js` und `assets/` wird **erzeugt**. Nach Änderungen: `python scripts/build_pages.py`
+
+- `scripts/build_pages.py` – Vorlage, Startseite, Kontaktdaten (`PHONE`, `MAIL`), Rechtliches (`LEGAL`)
+- `scripts/content.py` – Texte der Leistungs- und Städteseiten
+- `scripts/graphics.py` – gezeichnetes Haus, Karte, Diagramme
+- `scripts/styles.css` – Styles
+- `scripts/region.json` – Kreisgrenzen, © BKG (2026) dl-de/by-2-0
+- `site/script.js` – Menü, Ablauf-Animation, Formular
 
 ## Offen
 
-- Originalbilder statt Mockup-Ausschnitte
-- Formular-Backend (aktuell nur clientseitige Validierung)
-- Impressum & Datenschutz
-- Echte Kontaktdaten und Kennzahlen bestätigen
+- Telefonnummer, E-Mail, Kennzahlen und Referenzen von MSH bestätigen lassen
+- Impressum und Datenschutz anlegen und in `LEGAL` eintragen
+- Formular öffnet nur eine fertige E-Mail, ein Dienst zum direkten Versand fehlt
+- Echte Fotos statt der Bilder aus dem Entwurf
 
 Webdesign by [Luminary Studio](https://www.luminary-studio.at/)
