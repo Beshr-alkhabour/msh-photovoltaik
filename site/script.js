@@ -45,11 +45,29 @@
     video.removeAttribute("autoplay");
     video.pause();
   } else if (video) {
-    const play = () => { if (video.paused) video.play().catch(() => {}); };
+    // Außerhalb des Fensters pausieren, damit das Scrollen flüssig bleibt
+    let seen = true;
+    const play = () => { if (seen && video.paused) video.play().catch(() => {}); };
+    new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      if (seen) play(); else video.pause();
+    }).observe(video);
     play();
     video.addEventListener("canplay", play);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) play(); });
   }
+
+  // Sprunglinks auf derselben Seite gleiten, normales Scrollen bleibt unverändert
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href*="#"]');
+    if (!a || a.pathname !== location.pathname || a.host !== location.host) return;
+    const target = a.hash.length > 1 && document.getElementById(a.hash.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+    history.pushState(null, "", a.hash);
+    if (a.classList.contains("skip")) { target.tabIndex = -1; target.focus({ preventScroll: true }); }
+  });
 
   // Ablauf: Der Schritt in der Mitte des Fensters bestimmt den Bauzustand des Hauses
   const house = $(".build .house");
@@ -62,7 +80,6 @@
       const now = steps.filter((s) => s.getBoundingClientRect().top <= line).pop() || steps[0];
       if (house.dataset.step === now.dataset.s) return;
       house.dataset.step = now.dataset.s;
-      steps.forEach((s) => s.classList.toggle("on", s === now));
     };
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener("scroll", queue, { passive: true });
